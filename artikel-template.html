@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+  TEMPLATE ARTIKEL — cara pakai:
+  1. Duplikat file ini, ganti nama mis. artikel-jalur-rempah.html
+  2. Ganti semua teks di antara tanda <!-- ISI: --> sesuai naskah Anda
+  3. Di script.js, tambahkan field "file" pada entri artikel terkait,
+     isinya nama file baru ini (lihat panduan di script.js)
+  ================================================================
+-->
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ISI: judul artikel --><title>Judul Artikel Anda — HistoEducatia</title>
+<meta name="description" content="Ringkasan singkat artikel untuk mesin pencari.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-texture" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="header-inner container">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M12 26 Q20 12 28 26" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M13 15 L27 15" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Histo<em>Educatia</em></span>
+        <span class="brand-tag">Sejarah dalam Kisah</span>
+      </span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html#visual-novel">Visual Novel</a>
+      <a href="index.html#artikel">Artikel Ilmiah</a>
+      <a href="index.html#referensi">Referensi Bacaan</a>
+      <a href="index.html#linimasa">Linimasa</a>
+    </nav>
+    <div class="header-actions">
+      <a href="index.html" class="btn btn-outline">← Beranda</a>
+    </div>
+  </div>
+</header>
+
+<main class="article-page">
+  <div class="container">
+    <p class="breadcrumb"><a href="index.html#artikel">Artikel Ilmiah</a> / <!-- ISI: label era -->Nusantara Kuno</p>
+  </div>
+
+  <article class="container">
+    <div class="article-hero">
+      <!-- ISI: eyebrow / kategori -->
+      <p class="eyebrow">Sejarah Ekonomi</p>
+      <!-- ISI: judul artikel -->
+      <h1>Judul Artikel Anda di Sini</h1>
+      <div class="article-hero-meta">
+        <span><strong>Penulis:</strong> <!-- ISI: nama Anda -->Nama Penulis</span>
+        <span><strong>Waktu baca:</strong> <!-- ISI: estimasi -->12 menit</span>
+        <span><strong>Terbit:</strong> <!-- ISI: tanggal -->12 Juli 2026</span>
+      </div>
+    </div>
+
+    <div class="article-body">
+      <!-- ISI: paragraf pembuka. Huruf pertama otomatis tampil besar (drop cap). -->
+      <p>Tuliskan paragraf pembuka artikel Anda di sini. Paragraf pertama akan
+      mendapat huruf kapital hias secara otomatis, jadi tidak perlu diatur manual.</p>
+
+      <p>Paragraf kedua dan seterusnya cukup ditulis sebagai elemen &lt;p&gt; baru.
+      Gunakan bahasa yang jelas dan didukung data atau sumber.</p>
+
+      <!-- ISI: subjudul opsional untuk memecah bagian artikel yang panjang -->
+      <h2>Subjudul Bagian</h2>
+      <p>Lanjutkan isi di bawah subjudul. Anda bisa menambah sebanyak subjudul
+      yang diperlukan dengan menyalin blok &lt;h2&gt; dan &lt;p&gt; ini.</p>
+
+      <!-- ISI: kutipan penting (opsional) -->
+      <blockquote class="article-pullquote">
+        Kutipan atau data penting yang ingin ditonjolkan bisa ditaruh di sini.
+      </blockquote>
+
+      <p>Teruskan naskah Anda di sini.</p>
+    </div>
+
+    <!-- ISI: daftar rujukan / catatan kaki -->
+    <div class="article-refs">
+      <h2>Rujukan</h2>
+      <ol>
+        <li>Nama Penulis, <em>Judul Sumber</em>, Penerbit, Tahun.</li>
+        <li>Nama Penulis, <em>Judul Sumber Lain</em>, Penerbit, Tahun.</li>
+      </ol>
+    </div>
+
+    <div class="article-footer-nav">
+      <a href="index.html#artikel" class="btn btn-outline">← Kembali ke Artikel</a>
+      <a href="index.html#referensi" class="btn btn-ghost">Lihat referensi terkait →</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <p>© <span id="year"></span> HistoEducatia. Dibuat dengan rasa ingin tahu terhadap masa lalu.</p>
+  </div>
+</footer>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

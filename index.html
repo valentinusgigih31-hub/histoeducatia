@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HistoEducatia — Jelajahi Sejarah Lewat Kisah</title>
+<meta name="description" content="HistoEducatia: visual novel sejarah interaktif, artikel ilmiah, dan referensi bacaan pilihan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-texture" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner container">
+    <a href="#beranda" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M12 26 Q20 12 28 26" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M13 15 L27 15" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Histo<em>Educatia</em></span>
+        <span class="brand-tag">Sejarah dalam Kisah</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#visual-novel">Visual Novel</a>
+      <a href="#artikel">Artikel Ilmiah</a>
+      <a href="#referensi">Referensi Bacaan</a>
+      <a href="#linimasa">Linimasa</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn btn-ghost" id="searchToggle" aria-label="Buka pencarian" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6"/><line x1="14" y1="14" x2="18.5" y2="18.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Cari</span>
+      </button>
+      <a href="#mulai" class="btn btn-primary">Mulai Membaca</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="search-panel" id="searchPanel">
+    <div class="container search-panel-inner">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6"/><line x1="14" y1="14" x2="18.5" y2="18.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input type="text" id="searchInput" placeholder="Cari babak, artikel, atau judul buku…" autocomplete="off">
+    </div>
+    <ul class="search-results" id="searchResults"></ul>
+  </div>
+</header>
+
+<main id="beranda">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Perpustakaan interaktif sejarah</p>
+        <h1>Setiap zaman punya <em>naskahnya</em> sendiri. Kami membantumu membacanya.</h1>
+        <p class="hero-desc">HistoEducatia memadukan visual novel sejarah, artikel ilmiah, dan kurasi bacaan — dari kerajaan Nusantara hingga peristiwa dunia yang mengubah zaman.</p>
+        <div class="hero-cta">
+          <a href="#visual-novel" class="btn btn-primary btn-lg">Mainkan Babak Pertama</a>
+          <a href="#artikel" class="btn btn-outline btn-lg">Baca Artikel</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="statArtikel">0</strong><span>Artikel ilmiah</span></div>
+          <div><strong id="statNovel">0</strong><span>Babak visual novel</span></div>
+          <div><strong id="statBuku">0</strong><span>Referensi bacaan</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="parchment-card parchment-back"></div>
+        <div class="parchment-card parchment-front">
+          <span class="wax-seal">HE</span>
+          <p class="quote-mark">&ldquo;</p>
+          <p class="hero-quote">Sejarah bukan hafalan tanggal — ia adalah jalinan pilihan manusia.</p>
+          <p class="hero-quote-sign">— Catatan Pembuka, HistoEducatia</p>
+        </div>
+      </div>
+    </div>
+    <div class="torn-edge" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ LINIMASA ============ -->
+  <section class="timeline-strip" id="linimasa">
+    <div class="container">
+      <p class="eyebrow eyebrow-center">Jelajahi lintas zaman</p>
+      <div class="timeline-track" id="timelineTrack">
+        <div class="timeline-line" aria-hidden="true"></div>
+        <button class="timeline-era" data-era="prasejarah">
+          <span class="era-dot"></span>
+          <span class="era-range">Abad 4–15</span>
+          <span class="era-title">Nusantara Kuno</span>
+        </button>
+        <button class="timeline-era" data-era="kolonial">
+          <span class="era-dot"></span>
+          <span class="era-range">Abad 15–19</span>
+          <span class="era-title">Kolonial &amp; Renaisans Dunia</span>
+        </button>
+        <button class="timeline-era" data-era="pergerakan">
+          <span class="era-dot"></span>
+          <span class="era-range">1900–1945</span>
+          <span class="era-title">Pergerakan &amp; Perang Dunia</span>
+        </button>
+        <button class="timeline-era" data-era="kemerdekaan">
+          <span class="era-dot"></span>
+          <span class="era-range">1945–1991</span>
+          <span class="era-title">Kemerdekaan &amp; Perang Dingin</span>
+        </button>
+        <button class="timeline-era" data-era="kontemporer">
+          <span class="era-dot"></span>
+          <span class="era-range">1991–Kini</span>
+          <span class="era-title">Dunia Kontemporer</span>
+        </button>
+      </div>
+      <p class="timeline-hint" id="timelineHint">Ketuk sebuah masa untuk menyaring konten di bawah sesuai zamannya.</p>
+    </div>
+  </section>
+
+  <!-- ============ TIGA PILAR ============ -->
+  <section class="pillars">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Tiga cara belajar</p>
+        <h2>Satu peristiwa, tiga sudut pandang</h2>
+      </div>
+      <div class="pillar-grid">
+        <article class="pillar-card">
+          <span class="pillar-seal">I</span>
+          <h3>Visual Novel</h3>
+          <p>Masuk ke dalam peristiwa lewat sudut pandang tokoh — pilihanmu menentukan jalan ceritanya.</p>
+          <a href="#visual-novel" class="pillar-link">Mainkan sekarang →</a>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-seal">II</span>
+          <h3>Artikel Ilmiah</h3>
+          <p>Kajian singkat berbasis sumber primer dan riset, ditulis untuk pembaca umum maupun akademik.</p>
+          <a href="#artikel" class="pillar-link">Baca artikel →</a>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-seal">III</span>
+          <h3>Referensi Bacaan</h3>
+          <p>Kurasi buku, arsip, dan sumber lanjutan untuk siapa pun yang ingin menggali lebih dalam.</p>
+          <a href="#referensi" class="pillar-link">Jelajahi rak buku →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISUAL NOVEL ============ -->
+  <section class="section-block section-alt" id="visual-novel">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Pilar I</p>
+        <h2>Visual Novel Sejarah</h2>
+        <p class="section-desc">Cerita bercabang yang membiarkanmu mengalami sejarah, bukan sekadar membacanya.</p>
+      </div>
+      <div class="card-grid" id="novelGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ ARTIKEL ILMIAH ============ -->
+  <section class="section-block" id="artikel">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Pilar II</p>
+        <h2>Artikel Ilmiah</h2>
+        <p class="section-desc">Ditulis ringkas, didukung sumber — dari jalur rempah Nusantara hingga geopolitik dunia modern.</p>
+      </div>
+      <div class="article-list" id="articleList"></div>
+    </div>
+  </section>
+
+  <!-- ============ REFERENSI BACAAN ============ -->
+  <section class="section-block section-alt" id="referensi">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Pilar III</p>
+        <h2>Referensi Bacaan</h2>
+        <p class="section-desc">Rak buku pilihan untuk melanjutkan penjelajahanmu, dari sumber primer hingga karya populer.</p>
+      </div>
+      <div class="book-shelf" id="bookShelf"></div>
+    </div>
+  </section>
+
+  <!-- ============ CTA PENUTUP ============ -->
+  <section class="cta-band" id="mulai">
+    <div class="container cta-band-inner">
+      <h2>Buka halaman pertamamu hari ini.</h2>
+      <p>Gratis untuk memulai. Tak perlu pengalaman sejarah sebelumnya — cukup rasa ingin tahu.</p>
+      <a href="#visual-novel" class="btn btn-primary btn-lg">Mulai Menjelajah</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-name">Histo<em>Educatia</em></span>
+      <p>Platform belajar sejarah lewat visual novel, artikel ilmiah, dan referensi bacaan.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h4>Jelajahi</h4>
+        <a href="#visual-novel">Visual Novel</a>
+        <a href="#artikel">Artikel Ilmiah</a>
+        <a href="#referensi">Referensi Bacaan</a>
+      </div>
+      <div>
+        <h4>Linimasa</h4>
+        <a href="#linimasa">Nusantara Kuno</a>
+        <a href="#linimasa">Kolonial &amp; Dunia</a>
+        <a href="#linimasa">Kontemporer</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year"></span> HistoEducatia. Dibuat dengan rasa ingin tahu terhadap masa lalu.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
